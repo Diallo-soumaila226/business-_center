@@ -35,7 +35,7 @@ const audit = async (client, actor, action, type, id, metadata = {}) => client.q
 );
 const commission = amount => ({ platform: Math.floor(amount * 0.40), vendor: amount - Math.floor(amount * 0.40) });
 
-app.get('/api/health', asyncRoute(async (_req, res) => {
+app.get('/api/health' asyncRoute(async (_req, res) => {
   await pool.query('SELECT 1');
   res.json({ ok: true, database: 'connected', service: 'BUSINESS CENTER API' });
 }));
